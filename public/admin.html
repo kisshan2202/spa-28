@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Massage site</title>
+  <meta name="theme-color" content="#17342F">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/admin.css?v=1">
+</head>
+<body>
+  <!-- Login -->
+  <main class="login" data-login hidden>
+    <form class="login-card" data-login-form>
+      <span class="script">Admin</span>
+      <h1>Log in to manage your site</h1>
+      <label class="fld">Password<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+      <button class="btn btn-dark" type="submit">Log in</button>
+      <p class="msg is-error" data-login-msg role="alert"></p>
+    </form>
+  </main>
+
+  <div class="app" data-app hidden>
+    <aside class="side">
+      <div class="side-brand"><span class="script" data-biz-name>Admin</span><small>Admin</small></div>
+      <nav class="nav" aria-label="Admin sections">
+        <a href="#bookings" data-tab="bookings"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Bookings</span><b class="count" data-new-count hidden></b></a>
+        <a href="#availability" data-tab="availability"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Availability</span></a>
+        <a href="#themes" data-tab="themes"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.2-1.6-.4-1-.1-2.4 1.6-2.4H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span>Themes</span></a>
+        <a href="#treatments" data-tab="treatments"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg><span>Treatments</span></a>
+        <a href="#salons" data-tab="salons"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Salons &amp; contact</span></a>
+        <a href="#media" data-tab="media"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span>Photos &amp; videos</span></a>
+        <a href="#whatsapp" data-tab="whatsapp"><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.9A8 8 0 1 1 9 18z"/></svg><span>WhatsApp alerts</span></a>
+      </nav>
+      <div class="side-foot">
+        <a href="./" target="_blank" rel="noopener">View website ↗</a>
+        <button type="button" class="linkish" data-logout>Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <p class="banner" data-banner hidden></p>
+
+      <!-- Bookings -->
+      <section data-view="bookings" hidden>
+        <div class="ph">
+          <div><h1>Bookings</h1><p>New bookings show here and on your WhatsApp the moment a customer confirms.</p></div>
+          <div class="seg" role="tablist" data-bk-filter>
+            <button type="button" data-f="upcoming" aria-pressed="true">Upcoming</button>
+            <button type="button" data-f="past" aria-pressed="false">Past</button>
+            <button type="button" data-f="cancelled" aria-pressed="false">Cancelled</button>
+          </div>
+        </div>
+        <div class="stats" data-stats></div>
+        <div data-bk-list></div>
+      </section>
+
+      <!-- Availability -->
+      <section data-view="availability" hidden>
+        <div class="ph"><div><h1>Availability</h1><p>Customers only see times inside your working hours that aren't booked or blocked.</p></div></div>
+        <div class="grid2">
+          <div class="stack">
+            <section class="panel">
+              <h2>Usual week</h2>
+              <p class="hint">Your normal hours and where you work each day. Turn a day off if you don't work that day.</p>
+              <div class="wk" data-week></div>
+            </section>
+            <section class="panel">
+              <h2>Booking rules</h2>
+              <div class="rules">
+                <label class="fld">Break between clients<select data-rule="buffer"></select></label>
+                <label class="fld">Earliest booking<select data-rule="minNotice"></select></label>
+                <label class="fld">Book up to<select data-rule="horizonDays"></select></label>
+                <label class="fld">Start times every<select data-rule="slotStep"></select></label>
+                <label class="fld wide">Time zone<input data-timezone spellcheck="false" list="tz-list"></label>
+                <datalist id="tz-list"><option value="Indian/Mauritius"><option value="Indian/Reunion"><option value="Asia/Kolkata"><option value="Europe/London"><option value="Europe/Paris"><option value="Africa/Johannesburg"><option value="Asia/Dubai"></datalist>
+              </div>
+            </section>
+            <div class="savebar-inline"><p class="msg" data-week-msg role="status"></p><button type="button" class="btn btn-dark" data-save-week>Save usual week</button></div>
+          </div>
+          <section class="panel">
+            <div class="mh">
+              <h2 data-month-title></h2>
+              <div class="mh-btns"><button type="button" class="btn btn-line sm" data-m-prev aria-label="Previous month">‹</button><button type="button" class="btn btn-line sm" data-m-today>Today</button><button type="button" class="btn btn-line sm" data-m-next aria-label="Next month">›</button></div>
+            </div>
+            <div class="month" data-month></div>
+            <div class="legend"><span><i class="lg-work"></i>Working</span><span><i class="lg-custom"></i>Changed hours</span><span><i class="lg-off"></i>Day off</span><span><i class="lg-bk"></i>Bookings</span></div>
+            <div class="editor" data-day-editor hidden>
+              <div>
+                <h3 data-day-title></h3>
+                <div class="seg seg-full" data-day-mode>
+                  <button type="button" data-mode="usual" aria-pressed="false">Usual hours</button>
+                  <button type="button" data-mode="custom" aria-pressed="false">Different hours</button>
+                  <button type="button" data-mode="off" aria-pressed="false">Day off</button>
+                </div>
+                <p class="hint" data-day-usual></p>
+                <div data-day-periods></div>
+                <button type="button" class="linkish" data-add-day-period>+ Add hours</button>
+              </div>
+              <div>
+                <h3>Busy times this day</h3>
+                <div data-day-blocks></div>
+                <button type="button" class="linkish" data-add-block>+ Block a time</button>
+                <p class="hint">Blocked times are hidden from customers. Bookings already made stay as they are.</p>
+                <p class="hint" data-day-bookings></p>
+              </div>
+              <div class="editor-foot"><p class="msg" data-day-msg role="status"></p><button type="button" class="btn btn-dark" data-save-day>Save this day</button></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Themes -->
+      <section data-view="themes" hidden>
+        <div class="ph"><div><h1>Themes</h1><p>Choose how the website looks. Press Publish and customers see the new look straight away.</p></div></div>
+        <div class="themes" data-themes></div>
+        <div class="pubbar"><p data-theme-status></p><button type="button" class="btn btn-gold" data-publish-theme>Publish theme</button></div>
+      </section>
+
+      <!-- Treatments -->
+      <section data-view="treatments" hidden>
+        <div class="ph"><div><h1>Treatments &amp; prices</h1><p>What customers can book. The length decides how much time a booking takes.</p></div><button type="button" class="btn btn-line" data-add-service>+ Add treatment</button></div>
+        <div class="list" data-services></div>
+        <div class="savebar-inline sticky"><p class="msg" data-svc-msg role="status"></p><button type="button" class="btn btn-dark" data-save-content="svc">Save treatments</button></div>
+      </section>
+
+      <!-- Salons & contact -->
+      <section data-view="salons" hidden>
+        <div class="ph"><div><h1>Salons &amp; contact</h1><p>Your name, the words at the top of the site, contact details and salons.</p></div></div>
+        <section class="panel">
+          <h2>Your business</h2>
+          <div class="form-grid" data-business>
+            <label class="fld">Business name<input data-b="name" maxlength="60"></label>
+            <label class="fld">Under the name<input data-b="tagline" maxlength="60" placeholder="e.g. Massage &amp; Cupping"></label>
+            <label class="fld">Headline<input data-b="headline" maxlength="80" placeholder="e.g. Let the tension"></label>
+            <label class="fld">Headline, coloured part<input data-b="headlineAccent" maxlength="60" placeholder="e.g. melt away"></label>
+            <label class="fld wide">Short introduction<textarea data-b="intro" rows="3" maxlength="600"></textarea></label>
+            <label class="fld">Phone shown on the site<input data-b="phone" type="tel" maxlength="24" placeholder="+230 5xxx xxxx"></label>
+            <label class="fld">WhatsApp for customers<input data-b="whatsapp" type="tel" maxlength="24" placeholder="+230 5xxx xxxx"></label>
+            <label class="fld">Email (optional)<input data-b="email" type="email" maxlength="120"></label>
+            <label class="fld">Facebook page link (optional)<input data-b="facebook" maxlength="300" placeholder="https://www.facebook.com/..."></label>
+            <label class="fld">Instagram link (optional)<input data-b="instagram" maxlength="300" placeholder="https://www.instagram.com/..."></label>
+          </div>
+        </section>
+        <div class="ph ph-sub"><h2>Salons</h2><button type="button" class="btn btn-line" data-add-salon>+ Add salon</button></div>
+        <div class="list" data-salons></div>
+        <div class="savebar-inline sticky"><p class="msg" data-salon-msg role="status"></p><button type="button" class="btn btn-dark" data-save-content="salon">Save</button></div>
+      </section>
+
+      <!-- Photos & videos -->
+      <section data-view="media" hidden>
+        <div class="ph"><div><h1>Photos &amp; videos</h1><p>They show in the gallery. Tick "Slideshow" for the ones at the top of the home page.</p></div></div>
+        <section class="panel add">
+          <div>
+            <h2>Add photos or videos</h2>
+            <p class="hint">Photos are resized so the site stays fast. Videos up to 25 MB (about a 30 second clip from a phone). For longer videos, upload them to YouTube and paste the link.</p>
+          </div>
+          <div class="add-btns">
+            <label class="btn btn-dark"><input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple data-file hidden>Choose files</label>
+            <form class="yt" data-yt-form><input data-yt placeholder="YouTube link" spellcheck="false"><button class="btn btn-line" type="submit">Add</button></form>
+          </div>
+          <p class="msg" data-upload-msg role="status"></p>
+        </section>
+        <div class="media-list" data-media></div>
+        <div class="media-list uploads" data-uploads></div>
+        <p class="hint" data-media-empty hidden>No photos or videos yet. Until you add some, the site shows illustrations.</p>
+        <div class="savebar-inline sticky"><p class="msg" data-media-msg role="status"></p><button type="button" class="btn btn-dark" data-save-media>Save and publish</button></div>
+      </section>
+
+      <!-- WhatsApp -->
+      <section data-view="whatsapp" hidden>
+        <div class="ph"><div><h1>WhatsApp alerts</h1><p>Get a WhatsApp message on your own phone every time someone books.</p></div></div>
+        <div class="grid2 wa-grid">
+          <section class="panel">
+            <h2>Set it up once</h2>
+            <p class="hint">Alerts are sent by CallMeBot, a free service that can only message your own number.</p>
+            <ol class="steps">
+              <li>On your phone, open <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">CallMeBot's WhatsApp page</a> and save the phone number it shows in your contacts.</li>
+              <li>On WhatsApp, send that contact the activation message the page gives (it starts with <code>I allow callmebot to send me messages</code>).</li>
+              <li>It replies with your <b>API key</b> (a short number).</li>
+              <li>Enter your number and that key below, press <b>Save</b>, then <b>Send test message</b>.</li>
+            </ol>
+          </section>
+          <section class="panel">
+            <h2>Your details</h2>
+            <form class="form-grid one" data-wa-form>
+              <label class="fld">Your WhatsApp number (with country code)<input name="number" type="tel" maxlength="24" placeholder="+230 5xxx xxxx"></label>
+              <label class="fld">CallMeBot API key<input name="key" inputmode="numeric" autocomplete="off" maxlength="40" spellcheck="false"></label>
+              <p class="hint" data-wa-state></p>
+              <div class="btn-row"><button class="btn btn-dark" type="submit">Save</button><button class="btn btn-line" type="button" data-wa-test>Send test message</button></div>
+              <p class="msg" data-wa-msg role="status"></p>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/admin.js?v=1"></script>
+</body>
+</html>

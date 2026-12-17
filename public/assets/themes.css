@@ -1,0 +1,42 @@
+/* The four themes. The admin picks one; it's applied as a class on <html>. */
+/* ---------- Theme 1: Forest & Gold (same family as Devi's Fashion) ---------- */
+.t-forest {
+  --bg: #FCF8F6; --surface: #FFFFFF; --ink: #22302C; --muted: #5E6B66; --line: #E7D9D3;
+  --brand: #17342F; --brand-deep: #0F2522; --brand-ink: #E6CF9C; --brand-text: #FCF8F6;
+  --accent: #C8A15A; --accent-hover: #D6B272; --accent-ink: #0F2522; --soft: #F4E1DC;
+  --display: "Gilda Display", Georgia, serif; --body: "Jost", sans-serif; --script: "Pinyon Script", cursive;
+  --script-size: 1.25; --head-weight: 400;
+  --radius: 10px; --photo-radius: 220px 220px 10px 10px; --btn-radius: 999px;
+  --i1: #2C5A50; --i2: #C8A15A; --i3: #EADCC8; --i4: #0F2522; --i5: #F4E1DC;
+}
+/* ---------- Theme 2: Sand & Clay (warm, earthy, light) ---------- */
+.t-sand {
+  --bg: #F7F1E8; --surface: #FFFDF9; --ink: #3A2A22; --muted: #7A675B; --line: #E5D7C5;
+  --brand: #EFE3D3; --brand-deep: #E4D3BE; --brand-ink: #B4593A; --brand-text: #3A2A22;
+  --accent: #B4593A; --accent-hover: #C26849; --accent-ink: #FFFFFF; --soft: #EFE3D3;
+  --display: "Cormorant Garamond", Georgia, serif; --body: "Jost", sans-serif; --script: "Cormorant Garamond", serif;
+  --script-size: 1; --head-weight: 600;
+  --radius: 22px; --photo-radius: 28px; --btn-radius: 14px;
+  --i1: #C98B6B; --i2: #8C5A3C; --i3: #F2E4D2; --i4: #6E7F5E; --i5: #E9D3BC;
+}
+/* ---------- Theme 3: Ocean Calm (fresh, island, airy) ---------- */
+.t-ocean {
+  --bg: #F4FAF9; --surface: #FFFFFF; --ink: #12343A; --muted: #557277; --line: #D4E8E4;
+  --brand: #0E3B43; --brand-deep: #082A30; --brand-ink: #9ED8CF; --brand-text: #EAF7F5;
+  --accent: #4FB3A6; --accent-hover: #63C2B5; --accent-ink: #062A30; --soft: #E3F2EF;
+  --display: "Marcellus", Georgia, serif; --body: "Nunito Sans", sans-serif; --script: "Marcellus", serif;
+  --script-size: .9; --head-weight: 400;
+  --radius: 18px; --photo-radius: 58% 42% 50% 50% / 46% 46% 54% 54%; --btn-radius: 999px;
+  --i1: #2A7F86; --i2: #9ED8CF; --i3: #E8F5F2; --i4: #0E3B43; --i5: #CFEDE7;
+}
+/* ---------- Theme 4: Midnight Rose (dark, luxurious, evening spa) ---------- */
+.t-midnight {
+  --bg: #121116; --surface: #1C1B22; --ink: #F3E9E4; --muted: #A99C97; --line: #2E2B34;
+  --brand: #0B0A0E; --brand-deep: #08070A; --brand-ink: #D9A38F; --brand-text: #F3E9E4;
+  --accent: #D9A38F; --accent-hover: #E6B6A4; --accent-ink: #1A1214; --soft: #18171D;
+  --display: "Playfair Display", Georgia, serif; --body: "Jost", sans-serif; --script: "Italiana", serif;
+  --script-size: 1; --head-weight: 400;
+  --radius: 6px; --photo-radius: 4px; --btn-radius: 4px;
+  --i1: #3A2E35; --i2: #D9A38F; --i3: #5B4650; --i4: #0B0A0E; --i5: #2A2228;
+}
+
