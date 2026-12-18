@@ -160,7 +160,7 @@ function seedContent(): Content {
   return {
     theme: 'sand',
     business: {
-      name: 'Healing Hands',
+      name: 'Spa 28',
       tagline: 'Massage & Cupping',
       headline: 'Let the tension',
       headlineAccent: 'melt away',
@@ -179,7 +179,7 @@ function seedContent(): Content {
       svc('Sports massage', 45, 'Rs 1,400', 'For runners, footballers and gym-goers, before or after training.'),
       svc('Massage + cupping', 90, 'Rs 2,500', 'A full-body massage finished with cupping.'),
     ],
-    salons: [{ id: 'main', name: 'Main salon', address: 'Add the address in the admin panel', phone: '', whatsapp: '', mapUrl: '' }],
+    salons: [{ id: 'main', name: 'Spa 28', address: 'Add the address in the admin panel', phone: '', whatsapp: '', mapUrl: '' }],
     media: [],
     updatedAt: new Date().toISOString(),
   };

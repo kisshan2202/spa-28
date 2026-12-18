@@ -1,6 +1,6 @@
 # Spa 28: massage and cupping website
 
-A website for a massage therapist with online booking:
+The website for Spa 28, a massage and cupping salon with online booking:
 
 - **Home page**: photo and video slideshow, treatments with prices, gallery, salons with hours and phone numbers, and a WhatsApp button.
 - **Booking**: customers pick a treatment, a salon and a day, and see only the times he is free.
@@ -18,7 +18,7 @@ A website for a massage therapist with online booking:
   - **Photos & videos**: upload from a phone or add YouTube links, and choose which ones play in the slideshow.
   - **WhatsApp alerts**: his number and CallMeBot key, with a test button.
 
-The business name, treatments, prices, salon and hours start as placeholders ("Healing Hands", Rs prices, Mauritius). Change them all in the admin page.
+The business name, treatments, prices, salon and hours start as placeholders (Rs prices, Mauritius, an address to fill in). Change them all in the admin page.
 
 ## Run locally
 

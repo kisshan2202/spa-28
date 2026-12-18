@@ -11,6 +11,20 @@ import { spaRoutes } from '../server/spa';
 import { localStore, resetLocalStore } from './store';
 
 const router = spaRoutes(localStore);
+
+// Previews opened before the name was set saved the old placeholder; give them the real name.
+try {
+  const key = 'spa-demo:spa_settings';
+  const saved = JSON.parse(localStorage.getItem(key) || '{}');
+  const content = saved.content;
+  if (content?.business?.name === 'Healing Hands') {
+    content.business.name = 'Spa 28';
+    for (const s of content.salons || []) if (s.name === 'Main salon') s.name = 'Spa 28';
+    localStorage.setItem(key, JSON.stringify(saved));
+  }
+} catch {
+  /* nothing saved yet */
+}
 const realFetch = window.fetch.bind(window);
 
 const NO_SERVER = {
