@@ -200,6 +200,14 @@
     </main>
   </div>
 
+  <script>
+    // Preview without a server (GitHub Pages): answer the page's /api calls in the browser. See demo/browser.ts.
+    (function () {
+      var on = /\.github\.io$/.test(location.hostname), q = /[?&]demo=([01])\b/.exec(location.search);
+      try { if (q) localStorage.setItem("spa-demo", q[1]); on = on || localStorage.getItem("spa-demo") === "1"; } catch (e) { on = on || (q && q[1] === "1"); }
+      if (on) document.write('<script src="assets/demo.js?v=1"><\/script>');
+    })();
+  </script>
   <script src="assets/admin.js?v=1"></script>
 </body>
 </html>

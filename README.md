@@ -38,6 +38,23 @@ Open http://localhost:3000 for the site and http://localhost:3000/admin for the 
 npm test
 ```
 
+## Preview on GitHub Pages (no server)
+
+GitHub Pages only serves files, so the site can't take real bookings there. It runs as a **preview** instead:
+
+- Site and admin page look and work the same, including free times and the admin tabs.
+- Bookings and admin changes are saved only in the visitor's own browser.
+- Any password opens the admin page.
+- No WhatsApp messages are sent, and photo and video uploads are turned off (YouTube links work).
+- A strip at the top of the site, and a banner in the admin page, say it's a preview.
+
+To publish the preview: in the repository's **Settings → Pages**, choose **Deploy from a branch**, `main`, `/ (root)`. The site is then at `https://<user>.github.io/spa-28/`, which forwards to `public/`.
+
+How it works:
+- `public/assets/demo.js` is the real API (`server/spa.ts`) built to run in the browser, with stand-ins for Express and Node from `demo/`.
+- The pages load it only on `*.github.io`. To try it elsewhere, open a page once with `?demo=1`; `?demo=0` turns it off again.
+- After changing anything in `server/` or `demo/`, run `npm run build:demo` and commit the new `demo.js`. `npm test` fails if you forget.
+
 ## Deploy on Cloud Run
 
 The `Dockerfile` builds and runs the app on port 3000 (Cloud Run sets `PORT`).
@@ -91,3 +108,5 @@ The key is stored in the database, not in an environment variable. If an alert f
 - `server/storage.ts`: Firestore and local-file storage
 - `server/adminAuth.ts`: admin password login with a signed cookie and wrong-password limits
 - `public/`: the site (`index.html`) and admin page (`admin.html`), plain HTML, CSS and JavaScript
+- `demo/`, `scripts/build-demo.mjs`: the GitHub Pages preview build (see above)
+- `index.html`, `.nojekyll` (repository root): forward GitHub Pages visitors to `public/`

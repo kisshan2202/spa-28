@@ -103,8 +103,10 @@
       $("[data-login]").hidden = true;
       $("[data-app]").hidden = false;
       var banner = $("[data-banner]");
-      banner.hidden = S.storage !== "file";
-      banner.textContent = "Test mode: bookings and settings are saved in files on this server only, not in the live database.";
+      banner.hidden = S.storage !== "file" && !window.SPA_DEMO;
+      banner.textContent = window.SPA_DEMO
+        ? "Preview without a server: changes are saved in this browser only, nobody else sees them, and no WhatsApp messages are sent."
+        : "Test mode: bookings and settings are saved in files on this server only, not in the live database.";
       renderAll();
       route();
     }).catch(function (err) { if (err.status !== 401) alert(err.message); });
@@ -710,6 +712,7 @@
   function addFiles(files) {
     var msg = $("[data-upload-msg]");
     setMsg(msg, "");
+    if (window.SPA_DEMO) { setMsg(msg, "This is a preview without a server, so photos and videos can't be uploaded. YouTube links work.", "error"); return; }
     var heroCount = S.media.filter(function (m) { return m.hero; }).length;
     var queue = Array.prototype.slice.call(files);
     var errors = [];
