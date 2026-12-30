@@ -260,3 +260,31 @@ code { background: #F3EFEA; padding: 1px 6px; border-radius: 5px; font-size: 14p
   .wk-row { grid-template-columns: 48px 42px minmax(0, 1fr); row-gap: 8px; }
   .wk-row > .periods { grid-column: 1 / -1; }
 }
+
+/* ---------- Quick theme switch (top right of the admin) ---------- */
+.mtop { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin: -8px 0 16px; flex-wrap: wrap; }
+.tq { position: relative; }
+.tq-btn { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.tq-btn:hover { border-color: var(--gold); }
+.tq-btn:disabled { opacity: .6; cursor: progress; }
+.tq-btn b { font-weight: 600; }
+.tq-btn .sw i { width: 18px; height: 18px; }
+.tq-caret { color: var(--muted); font-size: 12px; }
+.tq-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: min(360px, calc(100vw - 24px)); background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px -12px rgba(15,37,34,.28); padding: 8px; }
+.tq-head { margin: 6px 8px 8px; font-family: var(--display); font-size: 18px; color: var(--green); }
+.tq-head small { display: block; font-family: var(--body); font-size: 13px; color: var(--muted); }
+.tq-list { display: grid; gap: 2px; max-height: min(60vh, 520px); overflow-y: auto; }
+.tq-item { display: grid; grid-template-columns: auto minmax(0, 1fr) 18px; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 9px 10px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+.tq-item:hover, .tq-item:focus-visible { background: var(--line2); outline: none; }
+.tq-item[aria-checked="true"] { background: #F4EFE3; }
+.tq-text b { display: block; font-weight: 600; font-size: 14px; }
+.tq-text small { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.tq-check { color: var(--ok); font-weight: 700; }
+.tq-more { display: block; margin: 6px 8px 4px; font-size: 13px; color: var(--green); }
+.tq-msg { margin: 0; font-size: 14px; color: var(--muted); }
+.tq-msg.is-ok { color: var(--ok); }
+.tq-msg.is-error { color: var(--red); }
+@media (max-width: 900px) {
+  .mtop { margin: -4px 0 14px; }
+  .tq-msg { order: 2; flex-basis: 100%; text-align: right; }
+}

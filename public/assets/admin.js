@@ -127,7 +127,7 @@
 
   function renderAll() {
     $("[data-biz-name]").textContent = S.content.business.name;
-    renderBookings(); renderWeek(); renderRules(); renderMonth(); renderThemes();
+    renderBookings(); renderWeek(); renderRules(); renderMonth(); renderThemes(); renderThemeQuick();
     renderServices(); renderBusiness(); renderSalons(); renderMedia(); renderWhatsapp();
   }
 
@@ -504,12 +504,83 @@
     $("[data-theme-status]").innerHTML = same ? "<b>" + esc(themeName(S.content.theme)) + "</b> is live on the website." : "Publish to switch the website from <b>" + esc(themeName(S.content.theme)) + "</b> to <b>" + esc(themeName(S.theme)) + "</b>.";
     $("[data-publish-theme]").disabled = same;
   }
+  /** Publish a theme to the website (both the Themes tab and the quick switch use this). */
+  function publishTheme(id) {
+    return api("/admin/theme", { method: "PUT", body: { theme: id } }).then(function (r) {
+      S.content.theme = r.theme;
+      S.theme = r.theme;
+      renderThemes();
+      renderThemeQuick();
+      requestAnimationFrame(scaleThemePreviews);
+      return r.theme;
+    });
+  }
+  function liveNote(id) {
+    return window.SPA_DEMO
+      ? "<b>" + esc(themeName(id)) + "</b> is on the preview now (in this browser only)."
+      : "<b>" + esc(themeName(id)) + "</b> is now live. Customers see it the next time they open the site.";
+  }
   $("[data-publish-theme]").addEventListener("click", function () {
     var btn = this;
     btn.disabled = true;
-    api("/admin/theme", { method: "PUT", body: { theme: S.theme } })
-      .then(function (r) { S.content.theme = r.theme; renderThemes(); requestAnimationFrame(scaleThemePreviews); $("[data-theme-status]").innerHTML = "<b>" + esc(themeName(r.theme)) + "</b> is now live. Customers see it the next time they open the site."; })
+    publishTheme(S.theme)
+      .then(function (id) { $("[data-theme-status]").innerHTML = liveNote(id); })
       .catch(function (err) { alert(err.message); btn.disabled = false; });
+  });
+
+  /* ---------- Quick theme switch (top right) ---------- */
+  function swatches(t) { return t.sw.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join(""); }
+  function renderThemeQuick() {
+    var cur = THEMES.find(function (t) { return t.id === S.content.theme; }) || THEMES[0];
+    $("[data-tq-sw]").innerHTML = swatches(cur);
+    $("[data-tq-name]").textContent = cur.name;
+    $("[data-tq-list]").innerHTML = THEMES.map(function (t) {
+      var on = t.id === S.content.theme;
+      return '<button type="button" class="tq-item" role="menuitemradio" aria-checked="' + on + '" data-tq-theme="' + t.id + '">' +
+        '<span class="sw">' + swatches(t) + '</span><span class="tq-text"><b>' + esc(t.name) + "</b><small>" + esc(t.note) + "</small></span>" +
+        '<span class="tq-check" aria-hidden="true">' + (on ? "✓" : "") + "</span></button>";
+    }).join("");
+  }
+  var tqTimer = null;
+  function tqMessage(html, kind) {
+    var el = $("[data-tq-msg]");
+    el.innerHTML = html;
+    el.className = "tq-msg" + (kind ? " is-" + kind : "");
+    el.hidden = false;
+    clearTimeout(tqTimer);
+    tqTimer = setTimeout(function () { el.hidden = true; }, 10000);
+  }
+  function openThemeMenu(open) {
+    $("[data-tq-menu]").hidden = !open;
+    $("[data-tq-btn]").setAttribute("aria-expanded", String(open));
+    if (open) { var cur = $('[data-tq-list] [aria-checked="true"]'); (cur || $("[data-tq-list] button")).focus(); }
+  }
+  $("[data-tq-btn]").addEventListener("click", function () { openThemeMenu($("[data-tq-menu]").hidden); });
+  $("[data-tq-more]").addEventListener("click", function () { openThemeMenu(false); });
+  document.addEventListener("click", function (e) { if (!e.target.closest("[data-tq]")) openThemeMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("[data-tq-menu]").hidden) { openThemeMenu(false); $("[data-tq-btn]").focus(); }
+  });
+  $("[data-tq-list]").addEventListener("click", function (e) {
+    var item = e.target.closest("[data-tq-theme]");
+    if (!item) return;
+    var id = item.getAttribute("data-tq-theme"), before = S.content.theme;
+    openThemeMenu(false);
+    if (id === before) return;
+    $("[data-tq-btn]").disabled = true;
+    tqMessage("Switching to <b>" + esc(themeName(id)) + "</b>...");
+    publishTheme(id)
+      .then(function (live) {
+        tqMessage(liveNote(live) + ' <button type="button" class="linkish" data-tq-undo="' + before + '">Undo</button>', "ok");
+      })
+      .catch(function (err) { tqMessage(esc(err.message), "error"); })
+      .then(function () { $("[data-tq-btn]").disabled = false; });
+  });
+  $("[data-tq-msg]").addEventListener("click", function (e) {
+    var undo = e.target.closest("[data-tq-undo]");
+    if (!undo) return;
+    var back = undo.getAttribute("data-tq-undo");
+    publishTheme(back).then(function () { tqMessage("Back to <b>" + esc(themeName(back)) + "</b>.", "ok"); }).catch(function (err) { tqMessage(esc(err.message), "error"); });
   });
 
   /* ================= Treatments ================= */

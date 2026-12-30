@@ -43,6 +43,20 @@
     </aside>
 
     <main class="main">
+      <!-- Quick theme switch, top right of every admin page. Customers never see this. -->
+      <div class="mtop">
+        <p class="tq-msg" data-tq-msg role="status" hidden></p>
+        <div class="tq" data-tq>
+          <button type="button" class="tq-btn" data-tq-btn aria-haspopup="true" aria-expanded="false">
+            <span class="sw" data-tq-sw></span><span class="tq-label">Theme: <b data-tq-name></b></span><span class="tq-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="tq-menu" data-tq-menu hidden>
+            <p class="tq-head">Website theme<small>Pick one and the website changes for everyone.</small></p>
+            <div class="tq-list" data-tq-list role="menu"></div>
+            <a class="tq-more" href="#themes" data-tq-more>See large previews of every theme</a>
+          </div>
+        </div>
+      </div>
       <p class="banner" data-banner hidden></p>
 
       <!-- Bookings -->

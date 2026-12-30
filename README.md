@@ -13,12 +13,14 @@ The website for Spa 28, a massage and cupping salon with online booking:
     - usual weekly hours at each salon
     - for any date: a day off, different hours, or busy times
     - booking rules: break after a booking, notice needed, how far ahead people can book
-  - **Themes**: four looks (Sand & Clay, Forest Spa, Ocean Calm, Midnight Gold). Preview, then publish to customers.
+  - **Themes**: eight looks. The **Theme** button at the top right of every admin page switches the website's theme for everyone in one click (with Undo); the Themes tab shows large previews.
+    - Photo-led, with a full-screen photo slideshow: Candlelight, Emerald & Champagne, Plum & Rose Gold, Ivory Noir
+    - Classic: Sand & Clay, Forest & Gold, Ocean Calm, Midnight Rose
   - **Treatments** and **Salons & contact**: names, prices, durations, addresses, phone numbers, map links.
   - **Photos & videos**: upload from a phone or add YouTube links, and choose which ones play in the slideshow.
   - **WhatsApp alerts**: his number and CallMeBot key, with a test button.
 
-The business name, treatments, prices, salon and hours start as placeholders (Rs prices, Mauritius, an address to fill in). Change them all in the admin page.
+The treatments, prices, salon address and hours start as placeholders (Rs prices, Mauritius). The photos start as free stock photos from [Pexels](https://www.pexels.com) (`public/media/stock-*.jpg`). Change them all in the admin page.
 
 ## Run locally
 
