@@ -29,6 +29,12 @@ try {
     for (const s of content.services || []) if (!s.image && STOCK_SERVICE_IMAGES[s.name]) s.image = STOCK_SERVICE_IMAGES[s.name];
     changed = true;
   }
+  // Emerald & Champagne became the default after Sand & Clay: switch earlier previews over once.
+  if (content && content.theme === 'sand' && !localStorage.getItem('spa-demo-emerald')) {
+    content.theme = 'emerald';
+    changed = true;
+  }
+  localStorage.setItem('spa-demo-emerald', '1');
   if (changed) localStorage.setItem(key, JSON.stringify(saved));
   localStorage.setItem('spa-demo-stock', '1'); // add the starter photos once, never again
 } catch {

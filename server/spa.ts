@@ -196,7 +196,7 @@ function seedContent(): Content {
     active: true,
   });
   return {
-    theme: 'sand',
+    theme: 'emerald',
     business: {
       name: 'Spa 28',
       tagline: 'Massage & Cupping',
@@ -378,7 +378,7 @@ function normalizeContent(c: Content | null): Content {
   return {
     ...seed,
     ...c,
-    theme: THEMES.includes(c.theme) ? c.theme : 'sand',
+    theme: THEMES.includes(c.theme) ? c.theme : 'emerald',
     business: { ...seed.business, ...(c.business || {}) },
     services: Array.isArray(c.services) ? c.services : seed.services,
     salons: Array.isArray(c.salons) && c.salons.length ? c.salons : seed.salons,
