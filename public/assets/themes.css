@@ -40,3 +40,49 @@
   --i1: #3A2E35; --i2: #D9A38F; --i3: #5B4650; --i4: #0B0A0E; --i5: #2A2228;
 }
 
+
+/* ===== Photo-led themes: a full-screen photo slideshow at the top (site.js adds .hero-full when --hero is "full") ===== */
+/* ---------- Theme 5: Candlelight (espresso and warm gold, like a candlelit room) ---------- */
+.t-candle {
+  --bg: #17110D; --surface: #211913; --ink: #F2E6D6; --muted: #B6A391; --line: #362A21;
+  --brand: #100B08; --brand-deep: #0A0705; --brand-ink: #D9B574; --brand-text: #F4EADC;
+  --accent: #C9A063; --accent-hover: #D9B378; --accent-ink: #1A120A; --soft: #1D1611;
+  --display: "Cormorant Garamond", Georgia, serif; --body: "Jost", sans-serif; --script: "Cormorant Garamond", serif;
+  --script-size: .9; --head-weight: 500;
+  --radius: 4px; --photo-radius: 3px; --btn-radius: 2px;
+  --i1: #5A3E2B; --i2: #C9A063; --i3: #3A2A1F; --i4: #100B08; --i5: #2A1F17;
+  --hero: full;
+}
+/* ---------- Theme 6: Emerald & Champagne (deep green, champagne gold) ---------- */
+.t-emerald {
+  --bg: #0E211D; --surface: #142C27; --ink: #F1EBDD; --muted: #A7B6AD; --line: #23413A;
+  --brand: #0A1916; --brand-deep: #06110F; --brand-ink: #E3CB93; --brand-text: #F3EDE0;
+  --accent: #D6B46C; --accent-hover: #E3C584; --accent-ink: #0A1916; --soft: #112622;
+  --display: "Gilda Display", Georgia, serif; --body: "Jost", sans-serif; --script: "Pinyon Script", cursive;
+  --script-size: 1.15; --head-weight: 400;
+  --radius: 10px; --photo-radius: 200px 200px 8px 8px; --btn-radius: 999px;
+  --i1: #2C5A50; --i2: #D6B46C; --i3: #1C3A33; --i4: #0A1916; --i5: #23413A;
+  --hero: full;
+}
+/* ---------- Theme 7: Plum & Rose Gold (aubergine, rose gold, evening spa) ---------- */
+.t-plum {
+  --bg: #1B1120; --surface: #25182B; --ink: #F6EAF0; --muted: #BBA4B5; --line: #3A2840;
+  --brand: #120A16; --brand-deep: #0C060F; --brand-ink: #E8B49C; --brand-text: #F8EDF2;
+  --accent: #DFA488; --accent-hover: #EAB79E; --accent-ink: #20121A; --soft: #21152A;
+  --display: "Playfair Display", Georgia, serif; --body: "Nunito Sans", sans-serif; --script: "Italiana", serif;
+  --script-size: .95; --head-weight: 400;
+  --radius: 14px; --photo-radius: 14px; --btn-radius: 999px;
+  --i1: #5B3A57; --i2: #DFA488; --i3: #3A2840; --i4: #120A16; --i5: #2E1F35;
+  --hero: full;
+}
+/* ---------- Theme 8: Ivory Noir (black photo header, ivory page, bronze) ---------- */
+.t-noir {
+  --bg: #F4EFE7; --surface: #FFFDF9; --ink: #1D1915; --muted: #6F665C; --line: #E2D8CA;
+  --brand: #0F0D0B; --brand-deep: #080706; --brand-ink: #CBA56A; --brand-text: #F6F1EA;
+  --accent: #A8824A; --accent-hover: #B8925A; --accent-ink: #FFFFFF; --soft: #EDE5D8;
+  --display: "Marcellus", Georgia, serif; --body: "Jost", sans-serif; --script: "Marcellus", serif;
+  --script-size: .85; --head-weight: 400;
+  --radius: 2px; --photo-radius: 2px; --btn-radius: 2px;
+  --i1: #8A6A42; --i2: #CBA56A; --i3: #EDE5D8; --i4: #0F0D0B; --i5: #E2D8CA;
+  --hero: full;
+}

@@ -30,6 +30,8 @@ img, video { display: block; max-width: 100%; }
 .wordmark { font-family: var(--script); line-height: .95; color: var(--brand-ink); }
 .t-sand .wordmark, .t-ocean .wordmark { letter-spacing: .02em; }
 .t-midnight .wordmark { letter-spacing: .12em; text-transform: uppercase; }
+.t-candle .wordmark, .t-plum .wordmark, .t-noir .wordmark { letter-spacing: .16em; text-transform: uppercase; }
+.t-candle .wordmark { font-weight: 500; }
 
 /* ---------- Header ---------- */
 .top { background: var(--brand); color: var(--brand-text); }
@@ -82,6 +84,32 @@ img, video { display: block; max-width: 100%; }
 .stage-btn.prev { left: 0; } .stage-btn.next { right: 0; }
 .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.88); color: #1b1b1b; display: grid; place-items: center; z-index: 2; box-shadow: 0 6px 20px rgba(0,0,0,.25); pointer-events: none; }
 .play svg { width: 28px; height: 28px; margin-left: 4px; }
+
+/* ---------- Full-screen photo slideshow (photo-led themes) ---------- */
+.hero-full .hero { position: relative; padding: 0; min-height: min(88vh, 780px); display: flex; align-items: flex-end; background: var(--brand-deep); }
+.hero-full .hero-in { display: block; width: 100%; padding-top: 140px; padding-bottom: 110px; }
+.hero-full .hero-copy { position: relative; z-index: 6; max-width: 620px; color: var(--brand-text); }
+.hero-full .hero h1 { font-size: clamp(44px, 6vw, 82px); line-height: 1.02; letter-spacing: -.01em; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+.hero-full .hero .lead { opacity: .92; }
+.hero-full .eyebrow { color: var(--brand-ink); letter-spacing: .3em; }
+.hero-full .stage { position: absolute; inset: 0; height: auto; z-index: 1; }
+.hero-full .slides { inset: 0; }
+.hero-full .slide { inset: 0; top: 0; left: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; box-shadow: none !important; transition: opacity 1.4s ease; cursor: default; }
+.hero-full .slide img, .hero-full .slide video { transform: scale(1.08); transition: transform 8s ease-out; }
+.hero-full .slide.is-active img, .hero-full .slide.is-active video { transform: scale(1); }
+.hero-full .stage::after {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.5) 38%, rgba(0,0,0,.08) 75%), linear-gradient(0deg, rgba(0,0,0,.6) 0%, transparent 42%);
+}
+.hero-full .slide-cap { left: auto; right: clamp(18px, 4vw, 40px); bottom: 34px; z-index: 6; text-align: right; color: #fff; }
+.hero-full .slide-cap p { font-size: 17px; opacity: .85; }
+.hero-full .dots { justify-content: flex-end; }
+.hero-full .dots button { background: #fff; }
+.hero-full .stage-btn { top: 50%; margin-top: -22px; z-index: 6; color: #fff; border-color: rgba(255,255,255,.5); background: rgba(0,0,0,.25); backdrop-filter: blur(4px); }
+.hero-full .stage-btn:hover { background: rgba(0,0,0,.45); }
+.hero-full .stage-btn.prev { left: auto; right: calc(clamp(18px, 4vw, 40px) + 54px); }
+.hero-full .stage-btn.next { right: clamp(18px, 4vw, 40px); }
+.hero-full .facts b { color: var(--brand-ink); }
 
 /* ---------- Sections ---------- */
 section.block { padding: 80px 0; }
@@ -203,7 +231,10 @@ section.block { padding: 80px 0; }
 
 /* ---------- Footer ---------- */
 footer { background: var(--soft); padding: 40px 0 48px; }
-.t-midnight footer { background: var(--brand); border-top: 1px solid var(--line); }
+.t-midnight footer, .t-candle footer, .t-emerald footer, .t-plum footer { background: var(--brand); border-top: 1px solid var(--line); }
+.t-noir footer { background: var(--brand); color: var(--brand-text); }
+.t-candle .pill, .t-emerald .pill, .t-plum .pill { color: var(--accent); }
+.t-candle .form-err, .t-emerald .form-err, .t-plum .form-err { color: #F2A7A0; }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 footer .wordmark { font-size: calc(36px * var(--script-size)); color: var(--brand-ink); }
 .t-forest footer .wordmark { color: var(--brand); }
@@ -269,8 +300,17 @@ footer .wordmark { font-size: calc(36px * var(--script-size)); color: var(--bran
   .lightbox { padding: 56px 8px 16px; }
   .lb-prev, .lb-next { top: auto; bottom: 12px; transform: none; }
   .wa-float { right: 14px; bottom: 14px; }
+  .hero-full .hero { min-height: 84vh; padding: 0; }
+  .hero-full .hero-in { padding-top: 150px; padding-bottom: 92px; }
+  .hero-full .hero h1 { font-size: 44px; }
+  .hero-full .stage::after { background: linear-gradient(0deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.15) 80%); }
+  .hero-full .stage-btn { display: none; }
+  .hero-full .slide-cap { left: 0; right: 0; bottom: 30px; text-align: center; }
+  .hero-full .slide-cap p { display: none; }
+  .hero-full .dots { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .slide, .tile img, .tile video, body { transition: none; }
+  .slide, .tile img, .tile video, body, .hero-full .slide img, .hero-full .slide video { transition: none; }
+  .hero-full .slide img, .hero-full .slide video { transform: none; }
 }

@@ -7,21 +7,30 @@
  * *.github.io, or after opening a page once with ?demo=1 (?demo=0 turns it off again).
  */
 
-import { spaRoutes } from '../server/spa';
+import { STOCK_SERVICE_IMAGES, spaRoutes, stockMedia } from '../server/spa';
 import { localStore, resetLocalStore } from './store';
 
 const router = spaRoutes(localStore);
 
-// Previews opened before the name was set saved the old placeholder; give them the real name.
+// Bring previews saved by an earlier version up to date.
 try {
   const key = 'spa-demo:spa_settings';
   const saved = JSON.parse(localStorage.getItem(key) || '{}');
   const content = saved.content;
+  let changed = false;
   if (content?.business?.name === 'Healing Hands') {
     content.business.name = 'Spa 28';
     for (const s of content.salons || []) if (s.name === 'Main salon') s.name = 'Spa 28';
-    localStorage.setItem(key, JSON.stringify(saved));
+    changed = true;
   }
+  // Previews saved before the starter photos existed: add them, keeping anything added since.
+  if (content && Array.isArray(content.media) && !localStorage.getItem('spa-demo-stock') && !content.media.some((m: any) => String(m.file).startsWith('stock-'))) {
+    content.media = [...stockMedia(), ...content.media];
+    for (const s of content.services || []) if (!s.image && STOCK_SERVICE_IMAGES[s.name]) s.image = STOCK_SERVICE_IMAGES[s.name];
+    changed = true;
+  }
+  if (changed) localStorage.setItem(key, JSON.stringify(saved));
+  localStorage.setItem('spa-demo-stock', '1'); // add the starter photos once, never again
 } catch {
   /* nothing saved yet */
 }

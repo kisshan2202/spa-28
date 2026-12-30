@@ -43,7 +43,7 @@ import {
 /* Types                                                               */
 /* ------------------------------------------------------------------ */
 
-export const THEMES = ['sand', 'forest', 'ocean', 'midnight'] as const;
+export const THEMES = ['sand', 'forest', 'ocean', 'midnight', 'candle', 'emerald', 'plum', 'noir'] as const;
 type Theme = (typeof THEMES)[number];
 
 interface Service {
@@ -147,6 +147,44 @@ class SpaError extends Error {
 
 const newId = (n = 8) => crypto.randomBytes(n).toString('base64url').replace(/[-_]/g, '').slice(0, n) || crypto.randomUUID().slice(0, n);
 
+/**
+ * Starter photos: free stock photos from Pexels (pexels.com, free to use, no credit needed),
+ * in public/media. He replaces them with his own in the admin panel.
+ */
+const STOCK_PHOTOS: Array<[file: string, caption: string, hero: boolean]> = [
+  ['stock-head-massage.jpg', 'Head and neck massage', true],
+  ['stock-rose-on-back.jpg', 'Relaxation massage with warm oil', true],
+  ['stock-hot-stones-top.jpg', 'Hot stone massage', true],
+  ['stock-candlelit-room.jpg', 'A calm, candlelit treatment room', true],
+  ['stock-herbal-compress.jpg', 'Warm herbal compress', true],
+  ['stock-face-massage.jpg', 'Face and scalp massage', false],
+  ['stock-cupping-close.jpg', 'Cupping therapy', false],
+  ['stock-oil-and-rose.jpg', 'Warm aromatic oils', false],
+  ['stock-candles.jpg', 'Quiet, candlelit rooms', false],
+  ['stock-cupping-shoulder.jpg', 'Cupping on the shoulders', false],
+  ['stock-oils.jpg', 'Natural oils and salts', false],
+  ['stock-relaxation.jpg', 'Relaxation massage', false],
+  ['stock-deep-tissue.jpg', 'Deep tissue massage', false],
+  ['stock-hot-stones.jpg', 'Hot stones on the back', false],
+  ['stock-sports-massage.jpg', 'Sports massage', false],
+  ['stock-massage-cupping.jpg', 'Massage with cupping', false],
+];
+
+/** The starter photo list, with fresh IDs. */
+export function stockMedia(): MediaItem[] {
+  return STOCK_PHOTOS.map(([file, caption, hero]) => ({ id: newId(), kind: 'image', file, sha: '', youtube: '', caption, hero }));
+}
+
+/** Starter treatment pictures, by treatment name. */
+export const STOCK_SERVICE_IMAGES: Record<string, string> = {
+  'Relaxation massage': 'stock-relaxation.jpg',
+  'Deep tissue massage': 'stock-deep-tissue.jpg',
+  'Cupping therapy': 'stock-cupping-close.jpg',
+  'Hot stone massage': 'stock-hot-stones.jpg',
+  'Sports massage': 'stock-sports-massage.jpg',
+  'Massage + cupping': 'stock-massage-cupping.jpg',
+};
+
 function seedContent(): Content {
   const svc = (name: string, duration: number, price: string, description: string): Service => ({
     id: newId(),
@@ -154,7 +192,7 @@ function seedContent(): Content {
     duration,
     price,
     description,
-    image: '',
+    image: STOCK_SERVICE_IMAGES[name] || '',
     active: true,
   });
   return {
@@ -180,7 +218,7 @@ function seedContent(): Content {
       svc('Massage + cupping', 90, 'Rs 2,500', 'A full-body massage finished with cupping.'),
     ],
     salons: [{ id: 'main', name: 'Spa 28', address: 'Add the address in the admin panel', phone: '', whatsapp: '', mapUrl: '' }],
-    media: [],
+    media: stockMedia(),
     updatedAt: new Date().toISOString(),
   };
 }

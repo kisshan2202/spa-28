@@ -2,7 +2,7 @@
   "use strict";
 
   var API = "/api";
-  var THEMES = ["sand", "forest", "ocean", "midnight"];
+  var THEMES = ["sand", "forest", "ocean", "midnight", "candle", "emerald", "plum", "noir"];
   var ART_SCENES = ["cupping", "stones", "candles", "oil", "leaves", "hands"];
   var CARD_SCENES = ["oil", "hands", "cupping", "stones", "leaves", "candles"];
   var DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -11,6 +11,7 @@
   var PLAY = '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>';
 
   var site = null;
+  var fullHero = false; // photo-led themes: full-screen slideshow at the top
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
@@ -56,6 +57,9 @@
     var preview = (/[?&]preview=(\w+)/.exec(location.search) || [])[1];
     var theme = THEMES.indexOf(preview) >= 0 ? preview : site.theme;
     document.documentElement.className = "t-" + theme;
+    // Photo-led themes set --hero: full for a full-screen photo slideshow at the top.
+    fullHero = getComputedStyle(document.documentElement).getPropertyValue("--hero").trim() === "full";
+    document.documentElement.classList.toggle("hero-full", fullHero);
     if (!preview) { try { localStorage.setItem("massage-theme", theme); } catch (e) { /* private mode */ } }
     var meta = $('meta[name="theme-color"]');
     var color = getComputedStyle(document.documentElement).getPropertyValue("--brand").trim();
@@ -186,11 +190,20 @@
       if (n > 2) { if (off > n / 2) off -= n; if (off < -n / 2) off += n; }
       var abs = Math.abs(off);
       el.classList.toggle("is-active", off === 0);
-      el.style.transform = off === 0 ? "none" : "translateX(" + off * shift + "px) translateY(45px) scale(.72)";
-      el.style.opacity = abs === 0 ? "1" : abs === 1 ? ".55" : "0";
-      el.style.zIndex = String(3 - abs);
-      el.style.pointerEvents = abs > 1 ? "none" : "";
-      el.tabIndex = abs > 1 ? -1 : 0;
+      if (fullHero) {
+        // Full-screen photos cross-fade in place.
+        el.style.transform = "none";
+        el.style.opacity = abs === 0 ? "1" : "0";
+        el.style.zIndex = abs === 0 ? "3" : "2";
+        el.style.pointerEvents = abs === 0 ? "" : "none";
+        el.tabIndex = abs === 0 ? 0 : -1;
+      } else {
+        el.style.transform = off === 0 ? "none" : "translateX(" + off * shift + "px) translateY(45px) scale(.72)";
+        el.style.opacity = abs === 0 ? "1" : abs === 1 ? ".55" : "0";
+        el.style.zIndex = String(3 - abs);
+        el.style.pointerEvents = abs > 1 ? "none" : "";
+        el.tabIndex = abs > 1 ? -1 : 0;
+      }
       var v = el.querySelector("video");
       if (v) { if (off === 0 && !reduceMotion) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
     });

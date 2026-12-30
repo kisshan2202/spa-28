@@ -6,7 +6,11 @@
     { id: "sand", name: "Sand & Clay", note: "Warm, earthy and light", sw: ["#F7F1E8", "#B4593A", "#6E7F5E"] },
     { id: "forest", name: "Forest & Gold", note: "Classic and elegant", sw: ["#17342F", "#C8A15A", "#F4E1DC"] },
     { id: "ocean", name: "Ocean Calm", note: "Fresh island blues and seafoam", sw: ["#0E3B43", "#4FB3A6", "#E3F2EF"] },
-    { id: "midnight", name: "Midnight Rose", note: "Dark, luxurious evening spa", sw: ["#121116", "#D9A38F", "#3A2E35"] }
+    { id: "midnight", name: "Midnight Rose", note: "Dark, luxurious evening spa", sw: ["#121116", "#D9A38F", "#3A2E35"] },
+    { id: "candle", name: "Candlelight", note: "Espresso and warm gold, full-screen photos", sw: ["#17110D", "#C9A063", "#362A21"] },
+    { id: "emerald", name: "Emerald & Champagne", note: "Deep green and champagne gold, full-screen photos", sw: ["#0E211D", "#D6B46C", "#23413A"] },
+    { id: "plum", name: "Plum & Rose Gold", note: "Aubergine and rose gold, full-screen photos", sw: ["#1B1120", "#DFA488", "#3A2840"] },
+    { id: "noir", name: "Ivory Noir", note: "Black photo header, ivory page, bronze", sw: ["#0F0D0B", "#A8824A", "#F4EFE7"] }
   ];
   var DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
